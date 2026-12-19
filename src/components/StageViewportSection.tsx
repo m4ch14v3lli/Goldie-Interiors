@@ -389,53 +389,8 @@ export const StageViewportSection: React.FC<StageViewportSectionProps> = ({
           aria-label="Snap or Upload Studio Surface Photo"
         />
 
-        {/* Unified Top Bar: Prevents Left/Right Overlap on Mobile while keeping desktop positions */}
-        <div className="absolute top-2.5 inset-x-2.5 sm:top-4 sm:inset-x-4 z-10 flex items-center justify-between gap-1.5 pointer-events-none">
-          {/* Top-Left Floating Showroom Topology Pill & Arrow Switcher */}
-          <div className="pointer-events-auto flex items-center gap-1 sm:gap-1.5 bg-white/95 border border-[#d8d0c3] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 shadow-md min-w-0">
-            <button
-              type="button"
-              onClick={onPrevLayout}
-              className="min-h-[30px] min-w-[30px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center rounded-lg sm:rounded-xl bg-[#f4f1ea] hover:bg-[#e8e2d6] text-[#181615] transition-colors shrink-0"
-              title={`Previous Layout: ${prevLayout.name}`}
-              aria-label="Previous 3D Layout"
-            >
-              <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#14532d]" />
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenScenarios}
-              className="px-1.5 sm:px-2.5 py-0.5 rounded-lg hover:bg-[#f4f1ea] transition-colors text-left min-w-0"
-              title="Browse real-life Kenyan kitchen & wardrobe scenarios"
-              aria-label="Open Real-Life Scenarios Gallery"
-            >
-              <div className="text-[9px] sm:text-[10px] font-mono-tabular uppercase tracking-wider text-[#7a7066] truncate flex items-center gap-1">
-                <span className="hidden sm:inline">{whiteLabel.studioName} · </span>
-                <span>
-                  {customBlueprint ? 'Scenario 3D' : `0${layoutIndex + 1} / 0${totalLayouts}`}
-                </span>
-                <span className="text-[#14532d] font-semibold sm:hidden">· Scenarios</span>
-              </div>
-              <div className="font-display text-xs sm:text-base font-semibold text-[#181615] leading-tight truncate max-w-[115px] sm:max-w-[220px] flex items-center gap-1">
-                <span className="truncate">
-                  {customBlueprint ? customBlueprint.title : currentLayout.name}
-                </span>
-                <ChevronDown className="w-3 h-3 text-[#14532d] shrink-0" />
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={onNextLayout}
-              className="min-h-[30px] min-w-[30px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center rounded-lg sm:rounded-xl bg-[#f4f1ea] hover:bg-[#e8e2d6] text-[#181615] transition-colors shrink-0"
-              title={`Next Layout: ${nextLayout.name}`}
-              aria-label="Next 3D Layout"
-            >
-              <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#14532d]" />
-            </button>
-          </div>
-
+        {/* Unified Top Bar: Keeps studio actions aligned right */}
+        <div className="absolute top-2.5 inset-x-2.5 sm:top-4 sm:inset-x-4 z-10 flex items-center justify-end gap-1.5 pointer-events-none">
           {/* Top-Right Studio Actions (Camera Angle, Doors, Snap/Upload Space, Export PNG, Admin Console, Cart Badge) */}
           <div className="pointer-events-auto flex items-center gap-1 sm:gap-2 shrink-0">
             <div className="hidden lg:inline-flex items-center gap-1 p-1 rounded-2xl bg-white/95 border border-[#d8d0c3] shadow-md">
