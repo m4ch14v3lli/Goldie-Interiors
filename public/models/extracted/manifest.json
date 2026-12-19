@@ -1,0 +1,314 @@
+{
+  "atelier-french-fridge": {
+    "url": "/models/extracted/atelier-french-fridge.glb",
+    "bytes": 286396,
+    "triCount": 112599,
+    "widthM": 0.85,
+    "heightM": 1.82,
+    "depthM": 0.64
+  },
+  "atelier-double-oven-tower": {
+    "url": "/models/extracted/atelier-double-oven-tower.glb",
+    "bytes": 284272,
+    "triCount": 79773,
+    "widthM": 0.65,
+    "heightM": 2.27,
+    "depthM": 0.64
+  },
+  "atelier-extractor-hood": {
+    "url": "/models/extracted/atelier-extractor-hood.glb",
+    "bytes": 89684,
+    "triCount": 27822,
+    "widthM": 1.06,
+    "heightM": 0.8,
+    "depthM": 0.51
+  },
+  "atelier-cooktop-range-base": {
+    "url": "/models/extracted/atelier-cooktop-range-base.glb",
+    "bytes": 331136,
+    "triCount": 84466,
+    "widthM": 1.13,
+    "heightM": 1.06,
+    "depthM": 0.59
+  },
+  "atelier-sink-prep-base": {
+    "url": "/models/extracted/atelier-sink-prep-base.glb",
+    "bytes": 96856,
+    "triCount": 13948,
+    "widthM": 0.95,
+    "heightM": 1.12,
+    "depthM": 0.6
+  },
+  "atelier-drawer-basket-base": {
+    "url": "/models/extracted/atelier-drawer-basket-base.glb",
+    "bytes": 356804,
+    "triCount": 28560,
+    "widthM": 0.63,
+    "heightM": 0.85,
+    "depthM": 0.6
+  },
+  "atelier-glass-vitrine-upper": {
+    "url": "/models/extracted/atelier-glass-vitrine-upper.glb",
+    "bytes": 529996,
+    "triCount": 205685,
+    "widthM": 0.85,
+    "heightM": 0.9,
+    "depthM": 0.36
+  },
+  "atelier-countertop-espresso-styling": {
+    "url": "/models/extracted/atelier-countertop-espresso-styling.glb",
+    "bytes": 869864,
+    "triCount": 230568,
+    "widthM": 0.65,
+    "heightM": 0.28,
+    "depthM": 0.25
+  },
+  "atelier-induction-cookware": {
+    "url": "/models/extracted/atelier-induction-cookware.glb",
+    "bytes": 281616,
+    "triCount": 83404,
+    "widthM": 1.06,
+    "heightM": 0.31,
+    "depthM": 0.46
+  },
+  "atelier-gooseneck-faucet": {
+    "url": "/models/extracted/atelier-gooseneck-faucet.glb",
+    "bytes": 39280,
+    "triCount": 12682,
+    "widthM": 0.36,
+    "heightM": 0.37,
+    "depthM": 0.26
+  },
+  "atelier-utensils-spice-caddy": {
+    "url": "/models/extracted/atelier-utensils-spice-caddy.glb",
+    "bytes": 1133500,
+    "triCount": 207218,
+    "widthM": 0.74,
+    "heightM": 0.64,
+    "depthM": 0.56
+  },
+  "sims4-smart-fridge": {
+    "url": "/models/extracted/sims4-smart-fridge.glb",
+    "bytes": 50820,
+    "triCount": 2110,
+    "widthM": 1,
+    "heightM": 2.33,
+    "depthM": 0.85
+  },
+  "sims4-countertop-microwave": {
+    "url": "/models/extracted/sims4-countertop-microwave.glb",
+    "bytes": 52112,
+    "triCount": 352,
+    "widthM": 0.74,
+    "heightM": 0.4,
+    "depthM": 0.5
+  },
+  "sims4-range-stove": {
+    "url": "/models/extracted/sims4-range-stove.glb",
+    "bytes": 36896,
+    "triCount": 358,
+    "widthM": 1,
+    "heightM": 1.17,
+    "depthM": 0.82
+  },
+  "sims4-sink-cabinet": {
+    "url": "/models/extracted/sims4-sink-cabinet.glb",
+    "bytes": 11576,
+    "triCount": 982,
+    "widthM": 1,
+    "heightM": 1.38,
+    "depthM": 0.77
+  },
+  "sims4-base-counter": {
+    "url": "/models/extracted/sims4-base-counter.glb",
+    "bytes": 19184,
+    "triCount": 432,
+    "widthM": 1,
+    "heightM": 1,
+    "depthM": 0.77
+  },
+  "sims4-waterfall-counter": {
+    "url": "/models/extracted/sims4-waterfall-counter.glb",
+    "bytes": 19316,
+    "triCount": 452,
+    "widthM": 0.81,
+    "heightM": 1,
+    "depthM": 1
+  },
+  "sims4-wall-cabinet": {
+    "url": "/models/extracted/sims4-wall-cabinet.glb",
+    "bytes": 11932,
+    "triCount": 420,
+    "widthM": 1,
+    "heightM": 1,
+    "depthM": 0.58
+  },
+  "sims4-bridge-cabinet": {
+    "url": "/models/extracted/sims4-bridge-cabinet.glb",
+    "bytes": 11944,
+    "triCount": 420,
+    "widthM": 1,
+    "heightM": 0.5,
+    "depthM": 0.58
+  },
+  "sims4-tall-hutch-cabinet": {
+    "url": "/models/extracted/sims4-tall-hutch-cabinet.glb",
+    "bytes": 30664,
+    "triCount": 876,
+    "widthM": 1,
+    "heightM": 2.88,
+    "depthM": 0.78
+  },
+  "wardrobe-hanging-shirts": {
+    "url": "/models/extracted/wardrobe-hanging-shirts.glb",
+    "bytes": 197660,
+    "triCount": 20294,
+    "widthM": 0.39,
+    "heightM": 0.82,
+    "depthM": 0.42
+  },
+  "wardrobe-hanging-coats": {
+    "url": "/models/extracted/wardrobe-hanging-coats.glb",
+    "bytes": 1020540,
+    "triCount": 45955,
+    "widthM": 0.82,
+    "heightM": 1.5,
+    "depthM": 0.54
+  },
+  "wardrobe-hanging-suits-long": {
+    "url": "/models/extracted/wardrobe-hanging-suits-long.glb",
+    "bytes": 317696,
+    "triCount": 39622,
+    "widthM": 1.12,
+    "heightM": 2,
+    "depthM": 0.41
+  },
+  "wardrobe-folded-knitwear": {
+    "url": "/models/extracted/wardrobe-folded-knitwear.glb",
+    "bytes": 128892,
+    "triCount": 25065,
+    "widthM": 0.84,
+    "heightM": 0.28,
+    "depthM": 0.24
+  },
+  "wardrobe-folded-drawer-stack": {
+    "url": "/models/extracted/wardrobe-folded-drawer-stack.glb",
+    "bytes": 122348,
+    "triCount": 14509,
+    "widthM": 0.84,
+    "heightM": 0.25,
+    "depthM": 0.28
+  },
+  "wardrobe-boxes-and-bags": {
+    "url": "/models/extracted/wardrobe-boxes-and-bags.glb",
+    "bytes": 99340,
+    "triCount": 13278,
+    "widthM": 0.83,
+    "heightM": 0.36,
+    "depthM": 0.34
+  },
+  "wardrobe-top-hatboxes": {
+    "url": "/models/extracted/wardrobe-top-hatboxes.glb",
+    "bytes": 87496,
+    "triCount": 19320,
+    "widthM": 0.36,
+    "heightM": 0.3,
+    "depthM": 0.29
+  },
+  "wardrobe-woven-basket": {
+    "url": "/models/extracted/wardrobe-woven-basket.glb",
+    "bytes": 162008,
+    "triCount": 14632,
+    "widthM": 0.52,
+    "heightM": 0.2,
+    "depthM": 0.37
+  },
+  "wardrobe-top-storage-box": {
+    "url": "/models/extracted/wardrobe-top-storage-box.glb",
+    "bytes": 11308,
+    "triCount": 3056,
+    "widthM": 0.7,
+    "heightM": 0.22,
+    "depthM": 0.26
+  },
+  "wardrobe-boutique-floral": {
+    "url": "/models/extracted/wardrobe-boutique-floral.glb",
+    "bytes": 414356,
+    "triCount": 33090,
+    "widthM": 0.23,
+    "heightM": 0.24,
+    "depthM": 0.24
+  },
+  "kfbx-stand-mixer": {
+    "url": "/models/extracted/kfbx-stand-mixer.glb",
+    "bytes": 104356,
+    "triCount": 25240,
+    "widthM": 0.21,
+    "heightM": 0.36,
+    "depthM": 0.35
+  },
+  "kfbx-tea-set": {
+    "url": "/models/extracted/kfbx-tea-set.glb",
+    "bytes": 70820,
+    "triCount": 21730,
+    "widthM": 0.51,
+    "heightM": 0.22,
+    "depthM": 0.51
+  },
+  "kfbx-fruit-bowl": {
+    "url": "/models/extracted/kfbx-fruit-bowl.glb",
+    "bytes": 129248,
+    "triCount": 29918,
+    "widthM": 0.54,
+    "heightM": 0.22,
+    "depthM": 0.54
+  },
+  "kfbx-espresso-cup-trio": {
+    "url": "/models/extracted/kfbx-espresso-cup-trio.glb",
+    "bytes": 65316,
+    "triCount": 18947,
+    "widthM": 0.52,
+    "heightM": 0.11,
+    "depthM": 0.4
+  },
+  "kfbx-canister-set": {
+    "url": "/models/extracted/kfbx-canister-set.glb",
+    "bytes": 69912,
+    "triCount": 18656,
+    "widthM": 0.71,
+    "heightM": 0.24,
+    "depthM": 0.24
+  },
+  "kfbx-plate-stack": {
+    "url": "/models/extracted/kfbx-plate-stack.glb",
+    "bytes": 90556,
+    "triCount": 18108,
+    "widthM": 0.46,
+    "heightM": 0.18,
+    "depthM": 0.46
+  },
+  "kfbx-potted-plant": {
+    "url": "/models/extracted/kfbx-potted-plant.glb",
+    "bytes": 124528,
+    "triCount": 23908,
+    "widthM": 0.28,
+    "heightM": 0.34,
+    "depthM": 0.27
+  },
+  "kfbx-carafe-blender": {
+    "url": "/models/extracted/kfbx-carafe-blender.glb",
+    "bytes": 41532,
+    "triCount": 13842,
+    "widthM": 0.25,
+    "heightM": 0.38,
+    "depthM": 0.26
+  },
+  "kfbx-cooktop-pot": {
+    "url": "/models/extracted/kfbx-cooktop-pot.glb",
+    "bytes": 19852,
+    "triCount": 6200,
+    "widthM": 0.99,
+    "heightM": 0.24,
+    "depthM": 0.58
+  }
+}

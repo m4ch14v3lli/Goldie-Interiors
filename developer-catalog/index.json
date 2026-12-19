@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-17",
+  "storage": "developer-only",
+  "packs": {
+    "objects": {
+      "endpoint": "/api/dev/catalog/objects",
+      "label": "3D Chairs, Fridges, Cabinets & Appliances",
+      "count": 43
+    },
+    "layouts": {
+      "endpoint": "/api/dev/catalog/layouts",
+      "label": "Real-Life Room Layouts",
+      "count": 12
+    },
+    "seating": {
+      "endpoint": "/api/dev/catalog/seating",
+      "label": "Chairs & Island Seating",
+      "count": 10
+    },
+    "wardrobeOrganizers": {
+      "endpoint": "/api/dev/catalog/wardrobe-organizers",
+      "label": "Wardrobe & Clothes Placement",
+      "count": 5
+    },
+    "kitchenStyling": {
+      "endpoint": "/api/dev/catalog/kitchen-styling",
+      "label": "Kitchen Styling & Organization",
+      "count": 6
+    },
+    "doorProfiles": {
+      "endpoint": "/api/dev/catalog/door-profiles",
+      "label": "Cabinet Joinery & Door Profiles",
+      "count": 58
+    }
+  }
+}

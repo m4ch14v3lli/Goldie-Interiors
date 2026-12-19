@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "tailored-boutique",
+      "name": "Tailored Boutique Mix",
+      "subtitle": "Blazers & coats, crisp folded knitwear, suede bags, and angled heels",
+      "hangingDensity": "medium",
+      "garmentStyle": "tailored-coats",
+      "foldedLayers": 4,
+      "shoeDisplay": "angled-tiers",
+      "includeTrouserRack": true,
+      "includeBagGallery": true,
+      "includeValetDrawers": true,
+      "garmentPalette": ["#f5f1ea", "#2a2d34", "#9e8670", "#5b6757", "#d8cec0", "#7e5a46"],
+      "glbUrl": null
+    },
+    {
+      "id": "long-dress-gala",
+      "name": "Evening & Long Dress Atelier",
+      "subtitle": "Full-length gowns, structured evening clutches, and illuminated shoe pedestals",
+      "hangingDensity": "dense",
+      "garmentStyle": "long-dresses",
+      "foldedLayers": 3,
+      "shoeDisplay": "angled-tiers",
+      "includeTrouserRack": false,
+      "includeBagGallery": true,
+      "includeValetDrawers": true,
+      "garmentPalette": ["#1f242d", "#8c3b46", "#d8c5a3", "#495850", "#efeae2", "#6b5469"],
+      "glbUrl": null
+    },
+    {
+      "id": "folded-knitwear-grid",
+      "name": "Linen & Knitwear Grid",
+      "subtitle": "High-density folded sweaters, linen shirts, woven baskets, and calm neutral tones",
+      "hangingDensity": "light",
+      "garmentStyle": "casual-shirts",
+      "foldedLayers": 6,
+      "shoeDisplay": "flat-neat",
+      "includeTrouserRack": false,
+      "includeBagGallery": false,
+      "includeValetDrawers": true,
+      "garmentPalette": ["#ebe5dc", "#c7b8a3", "#8b9384", "#d6ccc0", "#6c645c", "#f6f3ed"],
+      "glbUrl": null
+    },
+    {
+      "id": "suit-trouser-valet",
+      "name": "Executive Suit & Trouser Valet",
+      "subtitle": "Double-tiered suit jackets, pull-out trouser bars, watch valet, and Oxford racks",
+      "hangingDensity": "dense",
+      "garmentStyle": "suits-jackets",
+      "foldedLayers": 3,
+      "shoeDisplay": "flat-neat",
+      "includeTrouserRack": true,
+      "includeBagGallery": false,
+      "includeValetDrawers": true,
+      "garmentPalette": ["#1c2129", "#343b46", "#595550", "#e7e9ed", "#4f3e32", "#263344"],
+      "glbUrl": null
+    },
+    {
+      "id": "shoe-bag-boutique",
+      "name": "Sneaker, Heel & Handbag Gallery",
+      "subtitle": "Spotlight-lit bag shelves, dual angled footwear tiers, and curated capsule hanging",
+      "hangingDensity": "light",
+      "garmentStyle": "tailored-coats",
+      "foldedLayers": 3,
+      "shoeDisplay": "boutique-dual",
+      "includeTrouserRack": false,
+      "includeBagGallery": true,
+      "includeValetDrawers": true,
+      "garmentPalette": ["#f2ede5", "#242426", "#a87958", "#c8b39b", "#4c5c52", "#8e4d46"],
+      "glbUrl": null
+    }
+  ]
+}

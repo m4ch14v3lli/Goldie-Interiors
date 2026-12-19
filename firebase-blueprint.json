@@ -1,0 +1,480 @@
+{
+  "entities": {
+    "CatalogBoard": {
+      "title": "CatalogBoard",
+      "description": "Cabinet board finish available in the 3D Studio and Quote Cart",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "shortName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "brandCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "finishType": {
+          "type": "string",
+          "enum": ["High-Gloss UV", "Textured Melamine", "Super-Matte Acrylic"]
+        },
+        "priceMultiplier": {
+          "type": "number"
+        },
+        "swatchHex": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "secondaryHex": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "roughness": {
+          "type": "number"
+        },
+        "metalness": {
+          "type": "number"
+        },
+        "clearcoat": {
+          "type": "number"
+        },
+        "clearcoatRoughness": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "isAvailable": {
+          "type": "boolean"
+        },
+        "stockNote": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "isCustom": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "shortName",
+        "brandCode",
+        "origin",
+        "finishType",
+        "priceMultiplier",
+        "swatchHex",
+        "secondaryHex",
+        "roughness",
+        "metalness",
+        "clearcoat",
+        "clearcoatRoughness",
+        "description",
+        "isAvailable",
+        "stockNote",
+        "isCustom",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "CatalogStone": {
+      "title": "CatalogStone",
+      "description": "Countertop stone or quartz slab finish available in the 3D Studio and Quote Cart",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "shortName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "slabThickness": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "stonePattern": {
+          "type": "string",
+          "enum": ["veined", "granite"]
+        },
+        "pricePerMeterKES": {
+          "type": "number"
+        },
+        "swatchHex": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "veinHex": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "roughness": {
+          "type": "number"
+        },
+        "clearcoat": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "isAvailable": {
+          "type": "boolean"
+        },
+        "stockNote": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "isCustom": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "shortName",
+        "slabThickness",
+        "stonePattern",
+        "pricePerMeterKES",
+        "swatchHex",
+        "veinHex",
+        "roughness",
+        "clearcoat",
+        "description",
+        "isAvailable",
+        "stockNote",
+        "isCustom",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "CatalogHardware": {
+      "title": "CatalogHardware",
+      "description": "Handle and hardware trim finish available in the 3D Studio and Quote Cart",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "finishStyle": {
+          "type": "string",
+          "enum": ["brushed-metal", "matte-anodized"]
+        },
+        "swatchHex": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "metalness": {
+          "type": "number"
+        },
+        "roughness": {
+          "type": "number"
+        },
+        "priceDeltaKES": {
+          "type": "number"
+        },
+        "isAvailable": {
+          "type": "boolean"
+        },
+        "stockNote": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "isCustom": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "finishStyle",
+        "swatchHex",
+        "metalness",
+        "roughness",
+        "priceDeltaKES",
+        "isAvailable",
+        "stockNote",
+        "isCustom",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "StudioPublicConfig": {
+      "title": "StudioPublicConfig",
+      "description": "Public white-label studio branding and KES quote parameters",
+      "type": "object",
+      "properties": {
+        "studioName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "cityTag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9]+$"
+        },
+        "baseRateFactor": {
+          "type": "number"
+        },
+        "rangeSpreadPercent": {
+          "type": "number"
+        },
+        "fabricationWeeks": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studioName",
+        "cityTag",
+        "whatsappNumber",
+        "baseRateFactor",
+        "rangeSpreadPercent",
+        "fabricationWeeks",
+        "updatedAt"
+      ]
+    },
+    "StudioSecurityConfig": {
+      "title": "StudioSecurityConfig",
+      "description": "Admin-only showroom PIN configuration",
+      "type": "object",
+      "properties": {
+        "pinEnabled": {
+          "type": "boolean"
+        },
+        "pinHash": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["pinEnabled", "pinHash", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized studio administrator record keyed by Firebase Auth UID",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "label", "addedBy", "createdAt"]
+    },
+    "CapturedLead": {
+      "title": "CapturedLead",
+      "description": "Homeowner quote lead submitted to unlock KES estimates",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "whatsapp": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25
+        },
+        "estate": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "timeline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "layoutName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "wallLengthMeters": {
+          "type": "number"
+        },
+        "cabinetMaterialName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "counterMaterialName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "hardwareName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "minKES": {
+          "type": "number"
+        },
+        "maxKES": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "fullName",
+        "whatsapp",
+        "estate",
+        "timeline",
+        "layoutName",
+        "wallLengthMeters",
+        "cabinetMaterialName",
+        "counterMaterialName",
+        "hardwareName",
+        "minKES",
+        "maxKES",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/catalog_boards/{boardId}": {
+      "schema": { "$ref": "#/entities/CatalogBoard" },
+      "description": "Cabinet board swatches with availability and KES multiplier"
+    },
+    "/catalog_stones/{stoneId}": {
+      "schema": { "$ref": "#/entities/CatalogStone" },
+      "description": "Countertop stone swatches with availability and KES linear meter rate"
+    },
+    "/catalog_hardware/{hardwareId}": {
+      "schema": { "$ref": "#/entities/CatalogHardware" },
+      "description": "Hardware handle finishes with availability and KES price delta"
+    },
+    "/studio_config/public": {
+      "schema": { "$ref": "#/entities/StudioPublicConfig" },
+      "description": "Public studio branding and pricing calibration parameters"
+    },
+    "/studio_config/security": {
+      "schema": { "$ref": "#/entities/StudioSecurityConfig" },
+      "description": "Admin-only showroom PIN lock configuration"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin accounts keyed by Firebase Auth UID"
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/CapturedLead" },
+      "description": "Customer quote unlock leads readable only by studio admins"
+    }
+  }
+}

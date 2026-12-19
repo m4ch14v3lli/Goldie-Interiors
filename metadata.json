@@ -1,0 +1,6 @@
+{
+  "name": "Jenga3D — Kitchen & Wardrobe Quote Engine",
+  "description": "Mobile-first, white-label 3D Kitchen & Wardrobe Quote Engine for Kenyan fit-out studios with live 3D customization and instant KES ballpark estimates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,392 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // GLOBAL PRIMITIVES & ROLE HELPERS
+    // =========================================================================
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'melbournemtwo@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isHexColor(val) {
+      return val is string &&
+        val.size() == 7 &&
+        val.matches('^#[0-9a-fA-F]{6}$');
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string &&
+        val.size() >= minLen &&
+        val.size() <= maxLen;
+    }
+
+    // =========================================================================
+    // ENTITY VALIDATION BLUEPRINTS
+    // =========================================================================
+
+    function isValidCatalogBoard(data, docId) {
+      return data.keys().hasAll([
+        'id', 'name', 'shortName', 'brandCode', 'origin', 'finishType',
+        'priceMultiplier', 'swatchHex', 'secondaryHex', 'roughness',
+        'metalness', 'clearcoat', 'clearcoatRoughness', 'description',
+        'isAvailable', 'stockNote', 'isCustom', 'sortOrder', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'name', 'shortName', 'brandCode', 'origin', 'finishType',
+        'priceMultiplier', 'swatchHex', 'secondaryHex', 'roughness',
+        'metalness', 'clearcoat', 'clearcoatRoughness', 'description',
+        'isAvailable', 'stockNote', 'isCustom', 'sortOrder', 'updatedAt'
+      ]) &&
+      data.id == docId &&
+      isValidId(data.id) &&
+      data.id.size() <= 64 &&
+      isBoundedString(data.name, 1, 80) &&
+      isBoundedString(data.shortName, 1, 40) &&
+      isBoundedString(data.brandCode, 1, 40) &&
+      isBoundedString(data.origin, 1, 80) &&
+      data.finishType in ['High-Gloss UV', 'Textured Melamine', 'Super-Matte Acrylic'] &&
+      data.priceMultiplier is number &&
+      data.priceMultiplier >= 0.2 &&
+      data.priceMultiplier <= 10.0 &&
+      isHexColor(data.swatchHex) &&
+      isHexColor(data.secondaryHex) &&
+      data.roughness is number &&
+      data.roughness >= 0.0 &&
+      data.roughness <= 1.0 &&
+      data.metalness is number &&
+      data.metalness >= 0.0 &&
+      data.metalness <= 1.0 &&
+      data.clearcoat is number &&
+      data.clearcoat >= 0.0 &&
+      data.clearcoat <= 1.0 &&
+      data.clearcoatRoughness is number &&
+      data.clearcoatRoughness >= 0.0 &&
+      data.clearcoatRoughness <= 1.0 &&
+      isBoundedString(data.description, 0, 240) &&
+      data.isAvailable is bool &&
+      isBoundedString(data.stockNote, 0, 80) &&
+      data.isCustom is bool &&
+      data.sortOrder is number &&
+      data.sortOrder >= 0 &&
+      data.sortOrder <= 10000 &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidCatalogStone(data, docId) {
+      return data.keys().hasAll([
+        'id', 'name', 'shortName', 'slabThickness', 'stonePattern',
+        'pricePerMeterKES', 'swatchHex', 'veinHex', 'roughness', 'clearcoat',
+        'description', 'isAvailable', 'stockNote', 'isCustom', 'sortOrder',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'name', 'shortName', 'slabThickness', 'stonePattern',
+        'pricePerMeterKES', 'swatchHex', 'veinHex', 'roughness', 'clearcoat',
+        'description', 'isAvailable', 'stockNote', 'isCustom', 'sortOrder',
+        'updatedAt'
+      ]) &&
+      data.id == docId &&
+      isValidId(data.id) &&
+      data.id.size() <= 64 &&
+      isBoundedString(data.name, 1, 80) &&
+      isBoundedString(data.shortName, 1, 40) &&
+      isBoundedString(data.slabThickness, 1, 60) &&
+      data.stonePattern in ['veined', 'granite'] &&
+      data.pricePerMeterKES is number &&
+      data.pricePerMeterKES >= 0 &&
+      data.pricePerMeterKES <= 500000 &&
+      isHexColor(data.swatchHex) &&
+      isHexColor(data.veinHex) &&
+      data.roughness is number &&
+      data.roughness >= 0.0 &&
+      data.roughness <= 1.0 &&
+      data.clearcoat is number &&
+      data.clearcoat >= 0.0 &&
+      data.clearcoat <= 1.0 &&
+      isBoundedString(data.description, 0, 240) &&
+      data.isAvailable is bool &&
+      isBoundedString(data.stockNote, 0, 80) &&
+      data.isCustom is bool &&
+      data.sortOrder is number &&
+      data.sortOrder >= 0 &&
+      data.sortOrder <= 10000 &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidCatalogHardware(data, docId) {
+      return data.keys().hasAll([
+        'id', 'name', 'finishStyle', 'swatchHex', 'metalness', 'roughness',
+        'priceDeltaKES', 'isAvailable', 'stockNote', 'isCustom', 'sortOrder',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'name', 'finishStyle', 'swatchHex', 'metalness', 'roughness',
+        'priceDeltaKES', 'isAvailable', 'stockNote', 'isCustom', 'sortOrder',
+        'updatedAt'
+      ]) &&
+      data.id == docId &&
+      isValidId(data.id) &&
+      data.id.size() <= 64 &&
+      isBoundedString(data.name, 1, 80) &&
+      data.finishStyle in ['brushed-metal', 'matte-anodized'] &&
+      isHexColor(data.swatchHex) &&
+      data.metalness is number &&
+      data.metalness >= 0.0 &&
+      data.metalness <= 1.0 &&
+      data.roughness is number &&
+      data.roughness >= 0.0 &&
+      data.roughness <= 1.0 &&
+      data.priceDeltaKES is number &&
+      data.priceDeltaKES >= 0 &&
+      data.priceDeltaKES <= 500000 &&
+      data.isAvailable is bool &&
+      isBoundedString(data.stockNote, 0, 80) &&
+      data.isCustom is bool &&
+      data.sortOrder is number &&
+      data.sortOrder >= 0 &&
+      data.sortOrder <= 10000 &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidStudioPublicConfig(data) {
+      return data.keys().hasAll([
+        'studioName', 'cityTag', 'whatsappNumber', 'baseRateFactor',
+        'rangeSpreadPercent', 'fabricationWeeks', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'studioName', 'cityTag', 'whatsappNumber', 'baseRateFactor',
+        'rangeSpreadPercent', 'fabricationWeeks', 'updatedAt'
+      ]) &&
+      isBoundedString(data.studioName, 1, 80) &&
+      isBoundedString(data.cityTag, 1, 120) &&
+      data.whatsappNumber is string &&
+      data.whatsappNumber.size() >= 7 &&
+      data.whatsappNumber.size() <= 20 &&
+      data.whatsappNumber.matches('^[0-9]+$') &&
+      data.baseRateFactor is number &&
+      data.baseRateFactor >= 0.5 &&
+      data.baseRateFactor <= 3.0 &&
+      data.rangeSpreadPercent is number &&
+      data.rangeSpreadPercent >= 4 &&
+      data.rangeSpreadPercent <= 50 &&
+      isBoundedString(data.fabricationWeeks, 1, 40) &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidStudioSecurityConfig(data) {
+      return data.keys().hasAll(['pinEnabled', 'pinHash', 'updatedAt']) &&
+      data.keys().hasOnly(['pinEnabled', 'pinHash', 'updatedAt']) &&
+      data.pinEnabled is bool &&
+      isBoundedString(data.pinHash, 0, 128) &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidAdminUser(data, docUid) {
+      return data.keys().hasAll(['uid', 'email', 'label', 'addedBy', 'createdAt']) &&
+      data.keys().hasOnly(['uid', 'email', 'label', 'addedBy', 'createdAt']) &&
+      data.uid == docUid &&
+      isValidId(data.uid) &&
+      isBoundedString(data.email, 3, 120) &&
+      isBoundedString(data.label, 1, 80) &&
+      data.addedBy == request.auth.uid &&
+      isBoundedString(data.addedBy, 1, 128) &&
+      data.createdAt == request.time;
+    }
+
+    function isValidCapturedLead(data, docId) {
+      return data.keys().hasAll([
+        'id', 'fullName', 'whatsapp', 'estate', 'timeline', 'layoutName',
+        'wallLengthMeters', 'cabinetMaterialName', 'counterMaterialName',
+        'hardwareName', 'minKES', 'maxKES', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'fullName', 'whatsapp', 'estate', 'timeline', 'layoutName',
+        'wallLengthMeters', 'cabinetMaterialName', 'counterMaterialName',
+        'hardwareName', 'minKES', 'maxKES', 'createdAt'
+      ]) &&
+      data.id == docId &&
+      isValidId(data.id) &&
+      data.id.size() <= 64 &&
+      isBoundedString(data.fullName, 2, 80) &&
+      isBoundedString(data.whatsapp, 7, 25) &&
+      isBoundedString(data.estate, 2, 80) &&
+      isBoundedString(data.timeline, 1, 40) &&
+      isBoundedString(data.layoutName, 2, 160) &&
+      data.wallLengthMeters is number &&
+      data.wallLengthMeters >= 0.5 &&
+      data.wallLengthMeters <= 100.0 &&
+      isBoundedString(data.cabinetMaterialName, 1, 80) &&
+      isBoundedString(data.counterMaterialName, 1, 80) &&
+      isBoundedString(data.hardwareName, 1, 80) &&
+      data.minKES is number &&
+      data.minKES >= 0 &&
+      data.minKES <= 100000000 &&
+      data.maxKES is number &&
+      data.maxKES >= data.minKES &&
+      data.maxKES <= 100000000 &&
+      data.createdAt == request.time;
+    }
+
+    // =========================================================================
+    // CONNECTION PROBE
+    // =========================================================================
+
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // =========================================================================
+    // PUBLIC STUDIO CATALOG (READABLE BY ALL VISITORS, ADMIN-ONLY WRITES)
+    // =========================================================================
+
+    match /catalog_boards/{boardId} {
+      allow get: if isValidId(boardId);
+      allow list: if existing().sortOrder >= 0;
+      allow create: if isSignedIn() && isValidId(boardId) && isValidCatalogBoard(incoming(), boardId) && isAdmin();
+      allow update: if isSignedIn() &&
+        isValidId(boardId) &&
+        isValidCatalogBoard(incoming(), boardId) &&
+        incoming().id == existing().id &&
+        isAdmin() && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['isAvailable', 'stockNote', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['priceMultiplier', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'shortName', 'brandCode', 'origin', 'finishType',
+            'priceMultiplier', 'swatchHex', 'secondaryHex', 'roughness',
+            'metalness', 'clearcoat', 'clearcoatRoughness', 'description',
+            'isAvailable', 'stockNote', 'sortOrder', 'updatedAt'
+          ])
+        );
+      allow delete: if isSignedIn() && isValidId(boardId) && isAdmin();
+    }
+
+    match /catalog_stones/{stoneId} {
+      allow get: if isValidId(stoneId);
+      allow list: if existing().sortOrder >= 0;
+      allow create: if isSignedIn() && isValidId(stoneId) && isValidCatalogStone(incoming(), stoneId) && isAdmin();
+      allow update: if isSignedIn() &&
+        isValidId(stoneId) &&
+        isValidCatalogStone(incoming(), stoneId) &&
+        incoming().id == existing().id &&
+        isAdmin() && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['isAvailable', 'stockNote', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['pricePerMeterKES', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'shortName', 'slabThickness', 'stonePattern',
+            'pricePerMeterKES', 'swatchHex', 'veinHex', 'roughness',
+            'clearcoat', 'description', 'isAvailable', 'stockNote',
+            'sortOrder', 'updatedAt'
+          ])
+        );
+      allow delete: if isSignedIn() && isValidId(stoneId) && isAdmin();
+    }
+
+    match /catalog_hardware/{hardwareId} {
+      allow get: if isValidId(hardwareId);
+      allow list: if existing().sortOrder >= 0;
+      allow create: if isSignedIn() && isValidId(hardwareId) && isValidCatalogHardware(incoming(), hardwareId) && isAdmin();
+      allow update: if isSignedIn() &&
+        isValidId(hardwareId) &&
+        isValidCatalogHardware(incoming(), hardwareId) &&
+        incoming().id == existing().id &&
+        isAdmin() && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['isAvailable', 'stockNote', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['priceDeltaKES', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'finishStyle', 'swatchHex', 'metalness', 'roughness',
+            'priceDeltaKES', 'isAvailable', 'stockNote', 'sortOrder',
+            'updatedAt'
+          ])
+        );
+      allow delete: if isSignedIn() && isValidId(hardwareId) && isAdmin();
+    }
+
+    // =========================================================================
+    // STUDIO CONFIGURATION (PUBLIC BRANDING vs ADMIN-ONLY SECURITY)
+    // =========================================================================
+
+    match /studio_config/public {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isSignedIn() && isValidStudioPublicConfig(incoming()) && isAdmin();
+      allow update: if isSignedIn() &&
+        isValidStudioPublicConfig(incoming()) &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'studioName', 'cityTag', 'whatsappNumber', 'baseRateFactor',
+          'rangeSpreadPercent', 'fabricationWeeks', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /studio_config/security {
+      allow get: if isSignedIn() && isAdmin();
+      allow list: if false;
+      allow create: if isSignedIn() && isValidStudioSecurityConfig(incoming()) && isAdmin();
+      allow update: if isSignedIn() &&
+        isValidStudioSecurityConfig(incoming()) &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['pinEnabled', 'pinHash', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // AUTHORIZED STUDIO ADMINISTRATORS
+    // =========================================================================
+
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isSignedIn() && isAdmin();
+      allow create: if isSignedIn() && isValidId(uid) && isValidAdminUser(incoming(), uid) && isAdmin();
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(uid) && isAdmin();
+    }
+
+    // =========================================================================
+    // CAPTURED QUOTE LEADS (PUBLIC CREATE ON UNLOCK, ADMIN-ONLY READ/DELETE)
+    // =========================================================================
+
+    match /leads/{leadId} {
+      allow get: if isSignedIn() && isValidId(leadId) && isAdmin();
+      allow list: if isSignedIn() && isAdmin();
+      allow create: if isValidId(leadId) && isValidCapturedLead(incoming(), leadId);
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(leadId) && isAdmin();
+    }
+  }
+}
